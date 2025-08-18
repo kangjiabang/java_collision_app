@@ -17,9 +17,19 @@ public class CollisionController {
     public Map<String, Object> getCollisionInfo(
             @RequestParam double longitude,
             @RequestParam double latitude,
-            @RequestParam double height,
+            @RequestParam(defaultValue = "2")  double height,
             @RequestParam(defaultValue = "2") double collisionDistance) {
 
         return collisionService.checkCollision(longitude, latitude, height, collisionDistance);
     }
+
+    @GetMapping("/is_contains")
+    public Map<String, Object> isContains(
+            @RequestParam double longitude,
+            @RequestParam double latitude) {
+
+        return collisionService.isContains(longitude, latitude);
+    }
+
+
 }
